@@ -5,6 +5,14 @@ based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 [TOOLS.md](TOOLS.md) is regenerated from the servers' own `tools/list` answers whenever their tools change.
 
+## 2026-11-29
+
+### Added
+
+- `get_fact` on a domain now includes `blocklist_count` in the profile's attributes: how many community blocklists list
+  the domain. Only the count is returned, never which lists. If the count cannot be read, the profile carries
+  `blocklist_count_unavailable: "true"` instead.
+
 ## 2026-11-18
 
 ### Changed
