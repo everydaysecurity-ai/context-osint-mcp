@@ -22,6 +22,10 @@ one:
 nothing is known about "secure-account-check.example.net" yet; enqueue_crawl can collect evidence for a url or domain
 ```
 
+For a domain Context already knows, the profile's attributes include `blocklist_count`: how many of the community
+blocklists Context tracks list the domain. It is a count only; the lists themselves are never shown. If the count could
+not be read at that moment, `blocklist_count_unavailable` is `"true"` instead, so a missing count is not a zero.
+
 **2. Investigate.** This is the same as pressing "Autonomously investigate" in Context. It returns at once.
 
 ```json
