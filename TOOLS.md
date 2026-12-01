@@ -27,13 +27,15 @@ Authentication: Browser sign-in (OAuth) in Claude Code and VS Code; an API key h
 
 ### `enqueue_crawl`
 
-Submit a URL to the honeypot crawler and return the crawl job id. Crawling is performed by isolated honeypot infrastructure, never from this service. Returns immediately with a job id; poll get_crawl for status and results.
+Submit a URL to the honeypot crawler and return the crawl job id. Crawling is performed by isolated honeypot infrastructure, never from this service. Returns immediately with a job id; poll get_crawl for status and results. Optionally choose the device class (platform 'android' or 'desktop') and, on desktop, warm the session first; a device class that is not available in this environment is refused with the crawler's reason.
 
 | Argument | Type | Required | Description |
 |---|---|---|---|
 | `url` | string | yes | the URL to crawl |
 | `intent` | string | no | one of 'user-waiting' (the default) or 'background'; controls the crawler's admission priority tier |
+| `platform` | string | no | device class to crawl on: 'android' (a phone) or 'desktop' (desktop Chrome on a crawl server). Omit to use the crawler's default |
 | `reason` | string | no | free-text audit note describing why this crawl was requested |
+| `warm` | boolean | no | browse a few ordinary pages first so the session looks lived-in; desktop only (needs platform 'desktop'), adds up to about 30 seconds |
 
 Returns structured content with: `deduped`, `job_id`.
 
@@ -45,7 +47,7 @@ Look up one crawl job by id: its status, seed URL, failure reason, risk assessme
 |---|---|---|---|
 | `job_id` | string | yes | the crawl job id returned by enqueue_crawl |
 
-Returns structured content with: `analysis`, `artifacts`, `failure_reason`, `job_id`, `risk`, `seed_url`, `status`.
+Returns structured content with: `analysis`, `artifacts`, `failure_reason`, `job_id`, `platform`, `risk`, `seed_url`, `status`, `warm`.
 
 ### `get_crawl_artifact`
 
@@ -141,7 +143,9 @@ Start an autonomous investigation of a URL, domain or IP — the same as pressin
 |---|---|---|---|
 | `value` | string | yes | the indicator to investigate: a URL, domain or IP address, or a state business registry record (a business, address, person or organization label exactly as Context shows it) |
 | `noise` | string | no | optional ceiling on how loud the investigation may be: passive, fetch or crawl (the default) |
+| `platform` | string | no | optional device class for the investigation's crawls: 'android' (a phone) or 'desktop' (desktop Chrome on a crawl server). Omit to use the crawler's default |
 | `type` | string | no | optional type (url, domain, ip, business, address, person, organization); inferred from value when omitted, which works only for url, domain and ip |
+| `warm` | boolean | no | optional: browse a few ordinary pages before each page crawl so the session looks lived-in; desktop only (needs platform 'desktop') |
 
 Returns structured content with: `done`, `edges`, `error`, `finished_at`, `investigation_id`, `nodes`, `outcome`, `path`, `phase`, `seed_type`, `seed_value`, `started_at`, `status`, `timeline`, `title`, `verdict`, `verdict_history`.
 

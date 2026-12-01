@@ -1,12 +1,16 @@
 {
   "tools": [
     {
-      "description": "Submit a URL to the honeypot crawler and return the crawl job id. Crawling is performed by isolated honeypot infrastructure, never from this service. Returns immediately with a job id; poll get_crawl for status and results.",
+      "description": "Submit a URL to the honeypot crawler and return the crawl job id. Crawling is performed by isolated honeypot infrastructure, never from this service. Returns immediately with a job id; poll get_crawl for status and results. Optionally choose the device class (platform 'android' or 'desktop') and, on desktop, warm the session first; a device class that is not available in this environment is refused with the crawler's reason.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
           "intent": {
             "description": "one of 'user-waiting' (the default) or 'background'; controls the crawler's admission priority tier",
+            "type": "string"
+          },
+          "platform": {
+            "description": "device class to crawl on: 'android' (a phone) or 'desktop' (desktop Chrome on a crawl server). Omit to use the crawler's default",
             "type": "string"
           },
           "reason": {
@@ -16,6 +20,10 @@
           "url": {
             "description": "the URL to crawl",
             "type": "string"
+          },
+          "warm": {
+            "description": "browse a few ordinary pages first so the session looks lived-in; desktop only (needs platform 'desktop'), adds up to about 30 seconds",
+            "type": "boolean"
           }
         },
         "required": [
@@ -95,6 +103,10 @@
           "job_id": {
             "type": "string"
           },
+          "platform": {
+            "description": "the device class the crawl ran on: 'android' (a phone) or 'desktop' (desktop Chrome on a crawl server)",
+            "type": "string"
+          },
           "risk": {
             "additionalProperties": false,
             "properties": {
@@ -162,6 +174,32 @@
           },
           "status": {
             "type": "string"
+          },
+          "warm": {
+            "additionalProperties": false,
+            "description": "present when the crawl was warmed first: requested, and the hosts of the ordinary pages planned for warm-up",
+            "properties": {
+              "planned_hosts": {
+                "items": {
+                  "type": "string"
+                },
+                "type": [
+                  "null",
+                  "array"
+                ]
+              },
+              "requested": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "requested",
+              "planned_hosts"
+            ],
+            "type": [
+              "null",
+              "object"
+            ]
           }
         },
         "required": [
@@ -1108,6 +1146,10 @@
             "description": "optional ceiling on how loud the investigation may be: passive, fetch or crawl (the default)",
             "type": "string"
           },
+          "platform": {
+            "description": "optional device class for the investigation's crawls: 'android' (a phone) or 'desktop' (desktop Chrome on a crawl server). Omit to use the crawler's default",
+            "type": "string"
+          },
           "type": {
             "description": "optional type (url, domain, ip, business, address, person, organization); inferred from value when omitted, which works only for url, domain and ip",
             "type": "string"
@@ -1115,6 +1157,10 @@
           "value": {
             "description": "the indicator to investigate: a URL, domain or IP address, or a state business registry record (a business, address, person or organization label exactly as Context shows it)",
             "type": "string"
+          },
+          "warm": {
+            "description": "optional: browse a few ordinary pages before each page crawl so the session looks lived-in; desktop only (needs platform 'desktop')",
+            "type": "boolean"
           }
         },
         "required": [
