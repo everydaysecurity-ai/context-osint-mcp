@@ -5,6 +5,16 @@ based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 [TOOLS.md](TOOLS.md) is regenerated from the servers' own `tools/list` answers whenever their tools change.
 
+## 2026-12-01
+
+### Added
+
+- `enqueue_crawl` and `start_investigation` accept an optional `platform` (`android` or `desktop`) to choose the device
+  class the crawler uses, and an optional `warm` flag (desktop only) that browses a few ordinary pages first so the
+  session looks lived-in. Warming adds up to about 30 seconds. A device class that is not available is refused with the
+  crawler's reason.
+- `get_crawl` now reports the `platform` the crawl ran on and, when the crawl was warmed, a `warm` object.
+
 ## 2026-11-29
 
 ### Added
