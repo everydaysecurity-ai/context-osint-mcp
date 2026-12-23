@@ -18,7 +18,7 @@ based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   domains from the last week whose names are built the same way, largest first. Look them up by domain, registry or text,
   then read a group's domains, 100 to a page. Both are read-only and also work with a key. The server now has 13 tools.
 - `get_fact` on a domain can now include `mail_without_website: "true"` in the profile's attributes: the domain has mail
-  servers but no website address. This is a neutral fact, common for legitimate companies.
+  servers but no website address of its own (`www` is not checked). This is a neutral fact, common for legitimate companies.
 
 ### Fixed
 
