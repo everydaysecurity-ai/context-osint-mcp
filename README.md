@@ -68,14 +68,14 @@ Configs for VS Code, Cursor, Claude Desktop and generic clients are in [clients/
 
 | Endpoint | Tools | Authentication |
 |---|---|---|
-| `https://context.everydaysecurity.ai/api/mcp` | Investigation tools (11) | Browser sign-in in Claude Code and VS Code. Elsewhere, a key you make in Context, sent as a header (see [clients/](clients/)). |
+| `https://context.everydaysecurity.ai/api/mcp` | Investigation tools (13) | Browser sign-in in Claude Code and VS Code. Elsewhere, a key you make in Context, sent as a header (see [clients/](clients/)). |
 | `https://api.everydaysecurity.ai/mcp/check` | `check_scam`, `get_check` | An agent key you make in Context |
 
 ## What you can look up
 
 | Indicator | Look up what's known | Investigate or collect | Example |
 |---|---|---|---|
-| Domain | `get_fact`, `check_scam` | `start_investigation`, `enqueue_crawl` | [examples/domain.md](examples/domain.md) |
+| Domain | `get_fact`, `list_lookalike_groups`, `check_scam` | `start_investigation`, `enqueue_crawl` | [examples/domain.md](examples/domain.md) |
 | URL | `get_fact`, `check_scam` | `enqueue_crawl` → `get_crawl` → `get_crawl_artifact`, `start_investigation` | [examples/url.md](examples/url.md) |
 | IP address and ASN | `get_fact` (IP and ASN), `check_scam` (IP) | `start_investigation` (IP only) | [examples/ip-asn.md](examples/ip-asn.md) |
 | Email address | `get_fact`, `check_scam` | Not investigated, only looked up | [examples/email.md](examples/email.md) |
@@ -90,6 +90,8 @@ Know the limits before you rely on it:
   threat intelligence it has recorded. An email address, phone number or wallet nobody has seen before comes
   back as "nothing known". These tools do not search breach data, social networks, or people-search
   databases.
+- **A lookalike group is a lead, not proof of one operator.** Groups cover suspicious domains that got a certificate
+  in the last week, and each domain count is a minimum. Finding no group for a domain doesn't mean it is safe.
 - **People appear only through business registrations.** A person is someone named as a governor or registered
   agent in the state business records Context holds. This is not a general people search.
 - **Business-record search needs the browser sign-in.** `search_business_records` isn't available with a key.
@@ -126,6 +128,7 @@ The complete reference, generated from the servers' own `tools/list`, is in [TOO
 | `get_fact` | Everything known about one indicator: sightings, sources, attributes, related indicators. Never crawls. |
 | `start_investigation` / `get_investigation` | Run an autonomous investigation and read its verdict, the evidence behind it, and its timeline. |
 | `enqueue_crawl` / `get_crawl` / `get_crawl_artifact` | Send a URL to the collection fleet and read the DOM, console, network log, HAR and screenshot. |
+| `list_lookalike_groups` / `get_lookalike_group` | Groups of suspicious domains from the last week whose names are built the same way, and the domains in each. Find them by domain, registry or text. |
 | `search_business_records` | Ask questions about state business registrations by counts and fields, for example agents with many registrations or addresses shared by many businesses. Needs the browser sign-in. |
 | `check_scam` / `get_check` | A block, caution or allow answer for a URL, domain, IP, email or phone, with its reasons. |
 | `send_feedback` / `list_my_feedback` / `get_my_feedback` | Tell the team what's wrong or missing, and follow what happens to it. |
