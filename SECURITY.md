@@ -18,4 +18,5 @@ the service for other people.
 ## Keys
 
 Never put a real key in an issue, pull request or config file you commit. If a key leaks, revoke it in Context
-(**Integrations → Agents** for agent keys) or ask us to revoke it, then make a new one.
+(**MCP Setup → Your keys** for MCP keys, **Integrations → Agents** for agent keys) or ask us to
+revoke it, then make a new one.

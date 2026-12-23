@@ -1,11 +1,12 @@
 # Cursor
 
-Cursor can't complete Context's browser sign-in. It publishes no OAuth client metadata document and doesn't
-register itself dynamically, so it connects with a key header instead.
+Connect Cursor with a key you make yourself. Once you've accepted the license, open
+[MCP Setup](https://context.everydaysecurity.ai/mcp-setup) in Context and create one under **Your keys**. It's shown
+once.
 
 Put [`mcp.json`](mcp.json) in `~/.cursor/mcp.json` to use it in every project, or in `.cursor/mcp.json` for one
-project, with your key in place of `ctx_live_YOUR_KEY`. Keys for the investigation endpoint are issued on
-request. Use the form on Context's **MCP Setup** page once you've accepted the license.
+project, with your key in place of `ctx_live_YOUR_KEY`. The key acts as you, and can use every tool except
+`search_business_records`, which needs the browser sign-in.
 
 Don't commit a project-level `.cursor/mcp.json` that contains a real key.
 

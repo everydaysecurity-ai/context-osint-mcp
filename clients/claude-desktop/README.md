@@ -5,7 +5,8 @@ registration method that Context does not offer to every account. Until it does,
 through [`mcp-remote`](https://www.npmjs.com/package/mcp-remote), a community bridge that runs locally and
 forwards Claude Desktop's requests to a remote server. You need Node.js installed.
 
-1. Get a key. Once you've accepted the license, use the request form on Context's **MCP Setup** page.
+1. Make a key. Once you've accepted the license, open [MCP Setup](https://context.everydaysecurity.ai/mcp-setup) in
+   Context and create one under **Your keys**. It can use every tool except `search_business_records`.
 2. Open Claude Desktop's config file (**Settings → Developer → Edit Config**) and merge in
    [`claude_desktop_config.json`](claude_desktop_config.json), with your key in place of `ctx_live_YOUR_KEY`.
 3. Restart Claude Desktop.

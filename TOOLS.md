@@ -9,7 +9,7 @@ opens a pull request when the tool list changes, so it tracks what the servers a
 
 Endpoint: `https://context.everydaysecurity.ai/api/mcp`
 
-Authentication: Browser sign-in (OAuth) in Claude Code and VS Code; an API key header in other clients.
+Authentication: Browser sign-in (OAuth) in Claude Code and VS Code. In other clients, a key you make in Context under MCP Setup, sent as a header; it can use every tool except `search_business_records`.
 
 | Tool | Summary |
 |---|---|

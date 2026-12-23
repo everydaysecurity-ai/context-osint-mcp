@@ -4,7 +4,7 @@
       "id": "mcp",
       "title": "Investigation server",
       "url": "https://context.everydaysecurity.ai/api/mcp",
-      "auth": "Browser sign-in (OAuth) in Claude Code and VS Code; an API key header in other clients.",
+      "auth": "Browser sign-in (OAuth) in Claude Code and VS Code. In other clients, a key you make in Context under MCP Setup, sent as a header; it can use every tool except `search_business_records`.",
       "token_env": "CONTEXT_MCP_TOKEN",
       "fixture": "fixtures/tools-list/mcp.json",
       "public_tools": [

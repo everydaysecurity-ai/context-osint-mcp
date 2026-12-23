@@ -7,6 +7,8 @@
 Washington State's. Each result reports how many records its counts cover. These are filings, not a verdict on
 whether the business is legitimate.
 
+**Sign-in:** `search_business_records` needs the browser sign-in. It isn't available to a client connected with a key.
+
 ## Prompt
 
 > Which addresses in Washington have between 2 and 9 businesses registered at their own office? Then tell me
