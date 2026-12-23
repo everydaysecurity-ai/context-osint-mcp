@@ -26,6 +26,10 @@ For a domain Context already knows, the profile's attributes include `blocklist_
 blocklists Context tracks list the domain. It is a count only; the lists themselves are never shown. If the count could
 not be read at that moment, `blocklist_count_unavailable` is `"true"` instead, so a missing count is not a zero.
 
+The attributes can also include `mail_without_website`, set to `"true"` when the domain has mail servers but no website
+address. This is a neutral fact, common for legitimate companies, and not a sign of a scam by itself. When it is
+missing, that means it isn't known to be so, not that the domain has a website.
+
 **2. Investigate.** This is the same as pressing "Autonomously investigate" in Context. It returns at once.
 
 ```json
@@ -37,6 +41,24 @@ not be read at that moment, `blocklist_count_unavailable` is `"true"` instead, s
 ```json
 { "tool": "get_investigation", "arguments": { "investigation_id": "inv_01EXAMPLE" } }
 ```
+
+**Optional: look for domains named the same way.** `list_lookalike_groups` with a `domain` returns the groups that domain
+is in. Without one it lists the last week's groups, largest first, and you can narrow them with `registry`,
+`exclude_registry` or `text`.
+
+```json
+{ "tool": "list_lookalike_groups", "arguments": { "domain": "login-check.example.com" } }
+```
+
+Pass a group's `id` to `get_lookalike_group` to read its domains, newest first. Both tools return up to 100 results a
+page, and `offset` gets the next one.
+
+```json
+{ "tool": "get_lookalike_group", "arguments": { "id": "GROUP_ID" } }
+```
+
+A group is a lead, not proof that one operator is behind it, and its domain count is a minimum. Read the group's `note`
+before drawing a conclusion: it says what is known about the whole registry.
 
 ## What the evidence looks like
 

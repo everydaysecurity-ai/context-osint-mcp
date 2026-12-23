@@ -14,10 +14,15 @@ based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   app that can send a header, with `X-API-Key` or `Authorization: Bearer`. The key acts as you, works only on this
   server, is shown once and can be revoked at any time. It can't use `search_business_records`, which needs the browser
   sign-in. Browser sign-in is unchanged.
+- `list_lookalike_groups` and `get_lookalike_group` on the investigation server (`/api/mcp`): groups of suspicious
+  domains from the last week whose names are built the same way, largest first. Look them up by domain, registry or text,
+  then read a group's domains, 100 to a page. Both are read-only and also work with a key. The server now has 13 tools.
+- `get_fact` on a domain can now include `mail_without_website: "true"` in the profile's attributes: the domain has mail
+  servers but no website address. This is a neutral fact, common for legitimate companies.
 
 ### Fixed
 
-- The README now gives the right number of tools on the investigation server (11).
+- The README now gives the right number of tools on the investigation server.
 
 ## 2026-12-01
 
