@@ -27,7 +27,7 @@ blocklists Context tracks list the domain. It is a count only; the lists themsel
 not be read at that moment, `blocklist_count_unavailable` is `"true"` instead, so a missing count is not a zero.
 
 The attributes can also include `mail_without_website`, set to `"true"` when the domain has mail servers but no website
-address. This is a neutral fact, common for legitimate companies, and not a sign of a scam by itself. When it is
+address of its own (`www` is not checked). This is a neutral fact, common for legitimate companies, and not a sign of a scam by itself. When it is
 missing, that means it isn't known to be so, not that the domain has a website.
 
 **2. Investigate.** This is the same as pressing "Autonomously investigate" in Context. It returns at once.
