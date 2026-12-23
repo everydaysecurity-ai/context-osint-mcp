@@ -5,6 +5,20 @@ based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 [TOOLS.md](TOOLS.md) is regenerated from the servers' own `tools/list` answers whenever their tools change.
 
+## 2026-12-23
+
+### Added
+
+- You can now make your own key for the investigation server (`/api/mcp`), on Context's
+  [MCP Setup](https://context.everydaysecurity.ai/mcp-setup) page under **Your keys**. Use it to connect Cursor, or any
+  app that can send a header, with `X-API-Key` or `Authorization: Bearer`. The key acts as you, works only on this
+  server, is shown once and can be revoked at any time. It can't use `search_business_records`, which needs the browser
+  sign-in. Browser sign-in is unchanged.
+
+### Fixed
+
+- The README now gives the right number of tools on the investigation server (11).
+
 ## 2026-12-01
 
 ### Added

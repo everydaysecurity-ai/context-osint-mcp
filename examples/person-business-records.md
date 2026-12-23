@@ -8,6 +8,8 @@ means governors (officers, members, managers) and registered agents named in fil
 search. It returns no contact details, social profiles, addresses of residence, or anything from outside those
 filings.
 
+**Sign-in:** `search_business_records` needs the browser sign-in. It isn't available to a client connected with a key.
+
 ## Prompt
 
 > Find people in the Washington records who govern 3 or more businesses formed in the last year. Then show me

@@ -7,11 +7,14 @@ Any MCP client that can send a header can connect.
 | URL | `https://context.everydaysecurity.ai/api/mcp` | `https://api.everydaysecurity.ai/mcp/check` |
 | Transport | streamable HTTP | streamable HTTP |
 | Header | `X-API-Key: ctx_live_YOUR_KEY` or `Authorization: Bearer ctx_live_YOUR_KEY` | `Authorization: Bearer ctx_live_YOUR_AGENT_KEY` (or `X-API-Key`) |
-| Key from | the request form on Context's **MCP Setup** page | **Integrations → Agents** in Context |
+| Key from | **MCP Setup → Your keys** in Context | **Integrations → Agents** in Context |
 
 Both servers are stateless and answer `POST` with JSON. An unauthenticated request to the investigation server
 gets `401` and a pointer to its OAuth protected-resource metadata. A client that does OAuth discovery can find
-the sign-in that way, but it succeeds only for registered clients (see [../README.md](../README.md)).
+the sign-in that way, but it may not succeed outside Claude Code and VS Code (see [../README.md](../README.md)).
+
+With a key, `tools/list` on the investigation server leaves out `search_business_records`, which needs the browser
+sign-in.
 
 [`check-server.json`](check-server.json) is the check server in the common `mcpServers` format.
 
